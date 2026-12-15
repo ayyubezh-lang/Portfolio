@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<!-- Page écrite en français : aide les navigateurs et les lecteurs d'écran -->
+<html lang="fr">
+<!-- En-tête : informations sur la page, non affichées à l'écran -->
+<head>
+  <!-- Encodage des caractères (accents, û, etc.) -->
+  <meta charset="UTF-8">
+  <!-- Adapte la largeur à l'écran (téléphone, tablette, PC) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Description affichée par les moteurs de recherche -->
+  <meta name="description" content="Portfolio d'Ayyûb Ezzaouche, étudiant en BTS SIO.">
+  <!-- Titre de l'onglet -->
+  <title>Portfolio | Ayyûb Ezzaouche</title>
+  <style>
+    /* ===== VARIABLES : couleurs réutilisées avec var(--nom) ===== */
+    :root {
+      --bg: #080808;          /* fond de la page */
+      --surface: #111111;     /* fond des blocs (déclarée mais pas utilisée) */
+      --surface-2: #181818;   /* fond des cartes */
+      --text: #f5f5f5;        /* texte principal */
+      --muted: #a3a3a3;       /* texte secondaire */
+      --accent: #d4d4d4;      /* couleur d'accent (déclarée mais pas utilisée) */
+      --border: #292929;      /* bordures */
+      --shadow: 0 18px 45px rgba(0, 0, 0, .35); /* ombre portée */
+    }
+
+    /* ===== BASE ===== */
+    /* border-box : padding et bordure sont inclus dans la largeur ; défilement fluide */
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      /* Halo blanc très léger en haut à gauche, par-dessus le fond sombre */
+      background:
+        radial-gradient(ellipse at 15% 0%, rgba(255,255,255,.07), transparent 34rem),
+        var(--bg);
+      line-height: 1.7; /* interligne */
+    }
+
+    /* ===== MENU DE NAVIGATION ===== */
+    header {
+      position: sticky;              /* reste collé en haut pendant le défilement */
+      top: 0;
+      z-index: 20;                   /* passe au-dessus du reste */
+      background: rgba(8, 8, 8, .92);
+      backdrop-filter: blur(14px);   /* floute ce qui passe derrière */
+      border-bottom: 1px solid var(--border);
+      padding: 14px 5%;
+    }
+
+    /* Liens centrés, qui passent à la ligne si la place manque */
+    nav {
+      max-width: 1150px;
+      margin: auto;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;  /* enlève le soulignement */
+      padding: 9px 15px;
+      border-radius: 7px;
+      font-size: .92rem;
+      transition: .25s ease;  /* animation douce au survol */
+    }
+
+    /* Survol à la souris ou sélection au clavier : couleurs inversées */
+    nav a:hover, nav a:focus {
+      color: #080808;
+      background: var(--text);
+      outline: none;
+    }
+
+    /* Zone de contenu centrée */
+    main { max-width: 1150px; margin: 48px auto; padding: 0 22px; }
+
+    /* ===== SECTION D'ACCUEIL ===== */
+    /* Deux colonnes : présentation (plus large) et "À propos" */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+
+    /* Style commun à tous les blocs */
+    .hero-main, .hero-side, .panel, .card {
+      background: linear-gradient(145deg, #151515, #0e0e0e);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-main {
+      padding: clamp(30px, 5vw, 58px); /* marge qui s'adapte : min, idéal, max */
+      position: relative;              /* repère pour le cercle décoratif */
+      overflow: hidden;                /* coupe ce qui dépasse */
+    }
+
+    /* Cercles décoratifs en bas à droite */
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      right: -100px;
+      bottom: -120px;
+      border: 1px solid #383838;
+      border-radius: 50%;
+      box-shadow: 0 0 0 25px rgba(255,255,255,.015), 0 0 0 50px rgba(255,255,255,.012);
+      pointer-events: none; /* ne bloque pas les clics */
+    }
+
+    /* Petit texte au-dessus du nom */
+    .eyebrow {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: .76rem;
+      font-weight: 700;
+    }
+
+    /* Grand titre (nom et prénom) */
+    h1 {
+      color: var(--text);
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin: 18px 0 10px;
+    }
+
+    .subtitle { color: #c4c4c4; font-size: 1.15rem; margin: 0 0 22px; }
+    .hero-main p { max-width: 680px; color: #c4c4c4; }
+
+    /* Encadré clair "À propos", qui contraste avec le fond sombre */
+    .hero-side {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;  /* éléments les uns sous les autres */
+      justify-content: center; /* centrage vertical */
+      background: #e8e8e8;
+      color: #111;
+    }
+
+    .hero-side h2 { color: #111; margin: 0 0 14px; font-size: 1.5rem; }
+    .hero-side p { margin: 7px 0; color: #333; }
+    .hero-side strong { color: #000; }
+
+    /* ===== ÉTIQUETTES (mots-clés et compétences) ===== */
+    .tag-row, .skill-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .tag, .skill-list span {
+      display: inline-block;
+      color: #ededed;
+      background: #202020;
+      border: 1px solid #383838;
+      padding: 7px 13px;
+      border-radius: 999px; /* forme de pilule */
+      font-size: .87rem;
+    }
+
+    /* ===== SECTIONS ===== */
+    .panel { padding: clamp(23px, 4vw, 36px); margin: 24px 0; }
+    .section-heading {
+      margin: 0 0 25px;
+      color: var(--text);
+      font-size: 1.75rem;
+      letter-spacing: -.5px;
+    }
+
+    /* Trait blanc sous chaque titre de section */
+    .section-heading::after {
+      content: "";
+      display: block;
+      width: 55px;
+      height: 3px;
+      margin-top: 11px;
+      background: #f5f5f5;
+      border-radius: 5px;
+    }
+
+    /* Grille à deux colonnes égales */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+    /* ===== CARTES (formations et expériences) ===== */
+    .card {
+      padding: 23px;
+      box-shadow: none;
+      background: var(--surface-2);
+      border-left: 3px solid #d4d4d4;
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+
+    /* La carte se soulève au survol */
+    .card:hover { transform: translateY(-4px); background: #202020; border-left-color: white; }
+    .card h3 { margin: 5px 0; color: #fff; font-size: 1.08rem; }
+    .date { color: #d4d4d4; font-weight: 700; font-size: .88rem; letter-spacing: .5px; }
+    .place { color: var(--muted); font-weight: 700; margin-bottom: 12px; }
+    .card p, .card li, .panel li { color: #c4c4c4; }
+    ul { padding-left: 20px; margin-bottom: 0; }
+    li { margin: 6px 0; }
+
+    /* Compétences : coins moins arrondis que les mots-clés de l'accueil */
+    .skill-list { margin-top: 12px; }
+    .skill-list span { border-radius: 8px; }
+
+    /* ===== CONTACT ===== */
+    .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .contact-item {
+      padding: 16px;
+      background: #1a1a1a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: #c8c8c8;
+      overflow-wrap: anywhere; /* coupe les textes trop longs (e-mail) */
+    }
+    .contact-item strong { display: block; color: #fff; margin-bottom: 4px; }
+    .contact-item a { color: #fff; text-decoration-color: #777; }
+
+    /* ===== PIED DE PAGE ===== */
+    footer {
+      text-align: center;
+      padding: 27px 15px;
+      background: #050505;
+      border-top: 1px solid var(--border);
+      color: #929292;
+      margin-top: 48px;
+    }
+
+    /* ===== RESPONSIVE : écrans de 760px ou moins ===== */
+    @media (max-width: 760px) {
+      .hero, .grid-2 { grid-template-columns: 1fr; } /* une seule colonne */
+      header { padding: 10px; }
+      nav { gap: 2px; }
+      nav a { padding: 8px 10px; font-size: .86rem; }
+      main { margin-top: 24px; padding: 0 14px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      h1 { letter-spacing: -1px; }
+    }
+  </style>
+</head>
+<!-- Corps : tout ce qui est affiché à l'écran -->
+<body>
+  <!-- Menu : chaque lien #nom mène à l'élément qui a id="nom" -->
+  <header>
+    <nav aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a>
+      <a href="#profil">Profil</a>
+      <a href="#formation">Formation</a>
+      <a href="#experiences">Expériences</a>
+      <a href="#competences">Compétences</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Contenu principal -->
+  <main>
+    <!-- ===== ACCUEIL ===== -->
+    <section class="hero" id="accueil">
+      <!-- Colonne de gauche : présentation -->
+      <div class="hero-main">
+        <span class="eyebrow">Portfolio étudiant</span>
+        <h1>Ayyûb<br>Ezzaouche</h1>
+        <p class="subtitle">Étudiant en BTS SIO — Saint Rémi</p>
+        <p>
+          Bienvenue sur mon portfolio. Je suis un étudiant sérieux, déterminé et autonome,
+          intéressé par l'informatique, les systèmes et les réseaux. Grâce à mes formations
+          et à mes expériences professionnelles, je développe mes compétences techniques
+          en maintenance, installation et assistance informatique.
+        </p>
+        <!-- Mots-clés du profil -->
+        <div class="tag-row">
+          <span class="tag">Informatique</span>
+          <span class="tag">Systèmes & réseaux</span>
+          <span class="tag">Maintenance</span>
+          <span class="tag">Fibre optique</span>
+        </div>
+      </div>
+
+      <!-- Colonne de droite : résumé -->
+      <aside class="hero-side" id="profil">
+        <h2>À propos de moi</h2>
+        <p><strong>Formation :</strong> BTS SIO</p>
+        <p><strong>Établissement :</strong> Saint Rémi</p>
+        <p><strong>Ville :</strong> Amiens</p>
+        <p><strong>Qualités :</strong> sérieux, autonomie et détermination</p>
+      </aside>
+    </section>
+
+    <!-- ===== FORMATION : du plus récent au plus ancien ===== -->
+    <section class="panel" id="formation">
+      <h2 class="section-heading">Formation</h2>
+      <div class="grid-2">
+        <!-- Une carte (article) par diplôme -->
+        <article class="card">
+          <span class="date">2026 / 2027</span>
+          <h3>BTS SIO</h3>
+          <div class="place">Saint Rémi</div>
+          <p>Services Informatiques aux Organisations.</p>
+        </article>
+        <article class="card">
+          <span class="date">2025 / 2026</span>
+          <h3>Bac professionnel CIEL</h3>
+          <div class="place">Saint Riquier</div>
+          <p>Cybersécurité, Informatique et réseaux, Électronique.</p>
+        </article>
+        <article class="card">
+          <span class="date">2022 / 2023</span>
+          <h3>Diplôme national du brevet</h3>
+          <div class="place">Collège</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== EXPÉRIENCES : du plus récent au plus ancien ===== -->
+    <section class="panel" id="experiences">
+      <h2 class="section-heading">Expériences professionnelles</h2>
+      <div class="grid-2">
+        <!-- Finance Publique : maintenance -->
+        <article class="card">
+          <span class="date">2026</span>
+          <h3>Maintenance de systèmes informatiques</h3>
+          <div class="place">Finance Publique</div>
+          <ul>
+            <li>Installation et configuration de postes informatiques et de périphériques.</li>
+            <li>Préparation, déploiement et mise en service du matériel informatique.</li>
+            <li>Maintenance et dépannage des équipements informatiques.</li>
+            <li>Assistance aux utilisateurs et résolution des problèmes techniques.</li>
+            <li>Configuration et gestion des accès aux services et applications.</li>
+            <li>Installation et mise à jour de logiciels et systèmes informatiques.</li>
+            <li>Diagnostic des pannes matérielles et logicielles.</li>
+            <li>Participation à la gestion et à la maintenance du réseau informatique.</li>
+          </ul>
+        </article>
+
+        <!-- BH Fibre : sécurité -->
+        <article class="card">
+          <span class="date">2025</span>
+          <h3>Installation de systèmes de sécurité</h3>
+          <div class="place">BH Fibre</div>
+          <ul>
+            <li>Installation et configuration de caméras de surveillance (CCTV, IP, analogiques).</li>
+            <li>Pose et raccordement de systèmes d'alarme, détecteurs de mouvement et capteurs.</li>
+            <li>Paramétrage de serveurs d'enregistrement (NVR/DVR) et accès à distance.</li>
+            <li>Maintenance, tests et mise à jour des dispositifs de protection.</li>
+          </ul>
+        </article>
+
+        <!-- SRN Fibre : fibre optique -->
+        <article class="card">
+          <span class="date">2024</span>
+          <h3>Installation fibre optique</h3>
+          <div class="place">SRN Fibre</div>
+          <ul>
+            <li>Tirage de câbles fibre optique (aérien, souterrain et intérieur).</li>
+            <li>Raccordement, soudure et épissurage de fibres optiques.</li>
+            <li>Tests de continuité et de performance (OTDR, photomètre).</li>
+            <li>Pose et raccordement de boîtiers, prises terminales et jarretières.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== COMPÉTENCES : quatre blocs répartis sur deux colonnes ===== -->
+    <section class="panel" id="competences">
+      <h2 class="section-heading">Compétences</h2>
+      <div class="grid-2">
+        <!-- Bloc 1 : technique -->
+        <div>
+          <h3>Compétences techniques</h3>
+          <div class="skill-list">
+            <span>Maintenance informatique</span>
+            <span>Installation de postes</span>
+            <span>Dépannage</span>
+            <span>Assistance utilisateurs</span>
+            <span>Réseaux informatiques</span>
+            <span>Fibre optique</span>
+            <span>Systèmes de sécurité</span>
+          </div>
+        </div>
+        <!-- Bloc 2 : logiciels -->
+        <div>
+          <h3>Logiciels maîtrisés</h3>
+          <div class="skill-list">
+            <span>Cisco Packet Tracer</span>
+            <span>OpenClassrooms</span>
+            <span>ISIS Proteus</span>
+            <span>Arduino</span>
+          </div>
+        </div>
+        <!-- Bloc 3 : langues -->
+        <div>
+          <h3>Langues</h3>
+          <ul>
+            <li>Arabe : bilingue</li>
+            <li>Anglais : niveau scolaire</li>
+            <li>Espagnol : niveau scolaire</li>
+          </ul>
+        </div>
+        <!-- Bloc 4 : loisirs -->
+        <div>
+          <h3>Centres d'intérêt</h3>
+          <div class="skill-list">
+            <span>Football</span>
+            <span>Vélo</span>
+            <span>Natation</span>
+            <span>Boxe</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="panel" id="contact">
+      <h2 class="section-heading">Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <strong>Adresse</strong>
+          7 rue Condorcet, 80090 Amiens
+        </div>
+        <div class="contact-item">
+          <strong>E-mail</strong>
+          <!-- mailto: ouvre la messagerie -->
+          <a href="mailto:ayyubezh@gmail.com">ayyubezh@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <strong>Téléphone</strong>
+          <!-- tel: lance l'appel sur téléphone -->
+          <a href="tel:+33670658395">+33 6 70 65 83 95</a>
+        </div>
+        <div class="contact-item">
+          <strong>Permis</strong>
+          Permis 
+        </div>
+         <div class="contact-item">
+          <strong>CV</strong>
+          <a href="CV.pdf" target="_blank" rel="noopener">Telecharger CV
+          </a>
+          </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <footer>
+    <p>&copy; <span id="year">2026</span> Ayyûb Ezzaouche — Portfolio étudiant</p>
+  </footer>
+
+  <!-- JavaScript placé à la fin : le HTML est déjà chargé quand il s'exécute -->
+  <script>
+    // Affiche automatiquement l'année actuelle.
+    // querySelector("#year") récupère l'élément qui a id="year",
+    // puis textContent remplace son texte par l'année en cours.
+    document.querySelector("#year").textContent = new Date().getFullYear();
+
+    // Message de bienvenue dans la console du navigateur.
+    // (visible avec la touche F12, onglet "Console")
+    console.log("Bienvenue sur le portfolio d'Ayyûb Ezzaouche !");
+  </script>
+</body>
+</html>
